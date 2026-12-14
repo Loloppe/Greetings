@@ -51,7 +51,19 @@ namespace Greetings.Components
 			_maxWaitTime = _pluginConfig.MaxWaitTime;
 		}
 
-		private void OnDisable() => _floorTextFloatingScreenController.ChangeVisibility(FloorTextFloatingScreenController.VisibilityChange.HideBottomText);
+		private bool _isQuitting;
+
+		private void OnApplicationQuit() => _isQuitting = true;
+
+		private void OnDisable()
+		{
+			if (_isQuitting)
+			{
+				return;
+			}
+
+			_floorTextFloatingScreenController.ChangeVisibility(FloorTextFloatingScreenController.VisibilityChange.HideBottomText);
+		}
 
 		public void StartCoroutine()
 		{
