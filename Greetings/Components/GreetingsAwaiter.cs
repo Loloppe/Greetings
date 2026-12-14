@@ -26,18 +26,18 @@ namespace Greetings.Components
 		private GreetingsUtils _greetingsUtils = null!;
 		private PluginConfig _pluginConfig = null!;
 		private IFPFCSettings _fpfcSettings = null!;
-		private IVRPlatformHelper _vrPlatformHelper = null!;
+		private IXRSystemState _xrSystemState = null!;
 		private FloorTextFloatingScreenController _floorTextFloatingScreenController = null!;
 
 		[Inject]
-		public void Construct(SiraLog siraLog, MainCamera mainCamera, GreetingsUtils greetingsUtils, PluginConfig pluginConfig, IFPFCSettings fpfcSettings, IVRPlatformHelper vrPlatformHelper, FloorTextFloatingScreenController floorTextFloatingScreenController)
+		public void Construct(SiraLog siraLog, MainCamera mainCamera, GreetingsUtils greetingsUtils, PluginConfig pluginConfig, IFPFCSettings fpfcSettings, IXRSystemState xrSystemState, FloorTextFloatingScreenController floorTextFloatingScreenController)
 		{
 			_siraLog = siraLog;
 			_mainCamera = mainCamera;
 			_greetingsUtils = greetingsUtils;
 			_pluginConfig = pluginConfig;
 			_fpfcSettings = fpfcSettings;
-			_vrPlatformHelper = vrPlatformHelper;
+			_xrSystemState = xrSystemState;
 			_floorTextFloatingScreenController = floorTextFloatingScreenController;
 		}
 
@@ -78,7 +78,7 @@ namespace Greetings.Components
 			{
 				_siraLog.Info("Awaiting HMD focus");
 				_floorTextFloatingScreenController.ChangeTextTo(FloorTextFloatingScreenController.TextChange.AwaitingHmdFocus);
-				yield return new WaitUntil(() => (_vrPlatformHelper.hasVrFocus && Math.Abs(Quaternion.Dot(_mainCamera.rotation, _greetingsUtils.GreetingsScreen!.transform.rotation)) >= 0.95f) || _fpfcSettings.Enabled);
+				yield return new WaitUntil(() => (_xrSystemState.hasVrFocus && Math.Abs(Quaternion.Dot(_mainCamera.rotation, _greetingsUtils.GreetingsScreen!.transform.rotation)) >= 0.95f) || _fpfcSettings.Enabled);
 				_siraLog.Info("HMD focused");
 			}
 			
