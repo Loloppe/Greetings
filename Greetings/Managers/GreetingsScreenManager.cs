@@ -113,7 +113,7 @@ namespace Greetings.Managers
 			_originalScreenSystemPosition = _screenSystem.gameObject.transform.position;
 			TweenScreenSystemAlpha(TweenType.Out, () =>
 			{
-				_screenSystem.gameObject.transform.position = Vector3.negativeInfinity;
+				_screenSystem.gameObject.transform.position = new Vector3(0f, -10000f, 0f);
 				GreetingsUtils.VideoPlayer!.loopPointReached += VideoEnded;
 				
 				_noDismiss = noDismiss;
