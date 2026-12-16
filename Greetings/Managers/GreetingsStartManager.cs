@@ -35,7 +35,7 @@ namespace Greetings.Managers
 			_gameScenesManager.transitionDidFinishEvent -= GameScenesManagerOnTransitionDidFinishEvent;
 		}
 
-		private void GameScenesManagerOnTransitionDidFinishEvent(GameScenesManager.SceneTransitionType sceneTransitionType, ScenesTransitionSetupDataSO scenesTransitionSetupData, DiContainer diContainer)
+		private void GameScenesManagerOnTransitionDidFinishEvent(GameScenesManager.SceneTransitionType sceneTransitionType, ScenesTransitionSetupData scenesTransitionSetupData, DiContainer diContainer)
 		{
 			_gameScenesManager.transitionDidFinishEvent -= GameScenesManagerOnTransitionDidFinishEvent;
 
