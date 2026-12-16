@@ -3,19 +3,19 @@
   "id": "Greetings",
   "name": "Greetings",
   "author": "Taffeeko",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "A Beat Saber mod for playing a video on the game's start up, exit or on demand",
   "gameVersion": "1.46.0",
   "icon": "Greetings.Resources.Greetings.png",
   "dependsOn": {
     "BSIPA": "^4.3.5",
-    "BeatSaberMarkupLanguage": "^1.12.4",
-    "SiraUtil": "^3.1.14"
+    "BeatSaberMarkupLanguage": "^1.14.0",
+    "SiraUtil": "^3.5.0"
   },
   "loadAfter": [
     "SongCore"
   ],
   "links": {
-    "project-home": "https://github.com/Taffeeko/Greetings"
+    "project-home": "https://github.com/Loloppe/Greetings"
   }
 }
