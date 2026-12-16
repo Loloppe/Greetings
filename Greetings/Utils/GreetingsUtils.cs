@@ -358,7 +358,7 @@ namespace Greetings.Utils
 				_siraLog.Info("Creating GreetingsUnderline");
 				_greetingsUnderline = GameObject.CreatePrimitive(PrimitiveType.Cube);
 				_greetingsUnderline.gameObject.name = "GreetingsUnderline";
-				_greetingsUnderline.GetComponent<MeshRenderer>().material = new Material(Shader.Find("Custom/SimpleLit"));
+				_greetingsUnderline.GetComponent<MeshRenderer>().material = new Material(GetShader());
 				_greetingsUnderline.GetComponent<MeshRenderer>().material.color = Color.red;
 				_greetingsUnderline.transform.localScale = Vector3.zero;
 			}
